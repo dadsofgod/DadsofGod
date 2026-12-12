@@ -67,6 +67,10 @@
     var page = document.querySelector('header') || document.body;
     if (page && page !== document.body && !page.hasAttribute('tabindex')) {
       page.setAttribute('tabindex', '-1');
+      page.addEventListener('blur', function dropTabindex() {
+        page.removeEventListener('blur', dropTabindex);
+        if (page.getAttribute('tabindex') === '-1') page.removeAttribute('tabindex');
+      });
     }
     if (page && page.focus) {
       try {

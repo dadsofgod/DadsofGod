@@ -296,3 +296,13 @@ html.dog-intro-lock body {
   outline: 2px solid #fdd10c;
   outline-offset: 3px;
 }
+
+/* pageFocus() moves focus onto the hero header when the intro ends.
+   The header is a landmark, not a control, so hide that programmatic
+   ring. It otherwise paints a line on the section edge under the hero.
+   Keyboard rings on real controls are left alone. */
+header[tabindex="-1"]:focus,
+header[tabindex="-1"]:focus-visible {
+  outline: none;
+  box-shadow: none;
+}
