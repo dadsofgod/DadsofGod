@@ -48,12 +48,14 @@
 <div id="cart-items" class="space-y-4"></div>
 <div id="cart-footer" class="border-t border-zinc-800 pt-5 mt-5 hidden">
 <p class="text-sm text-zinc-400 mb-6">US shipping $5.99 at checkout.</p>
-<a href="index.html#cart" class="inline-flex w-full items-center justify-center py-4 bg-[#FDD10C] text-black font-black text-lg rounded-2xl">Checkout</a>
+<p id="cart-cap" class="hidden text-sm gold mb-4" role="status"></p>
+<a href="index.html#cart" onclick="return cartCheckoutOk()" class="inline-flex w-full items-center justify-center py-4 bg-[#FDD10C] text-black font-black text-lg rounded-2xl">Checkout</a>
 </div>
 </div></div>
 <script>
 (function(){
   var PRICES={'DOG-TEE':35,'DOG-LS':45,'DOG-HOOD':65,'DOG-CAP':35};
+  var MAX_LINES=20;// api/fulfill.js rejects items.length > 20 (line items, not the sum of quantity)
   function read(){
     var cart=[];
     try{cart=JSON.parse(localStorage.getItem('dogCart')||'[]')}catch(e){cart=[]}
@@ -79,9 +81,15 @@
       });
       foot.classList.remove('hidden');
     }
+    var cap=document.getElementById('cart-cap');
+    var checkout=foot.querySelector('a');
+    var over=cart.length>MAX_LINES;
+    if(cap){cap.textContent=over?'20 items max per order. Remove a few, then check out.':'';cap.classList.toggle('hidden',!over)}
+    if(checkout)checkout.classList.toggle('hidden',over);
     updateCartCount(cart);
     document.getElementById('cart-modal').classList.remove('hidden');
   };
+  window.cartCheckoutOk=function(){if(read().length<=MAX_LINES)return true;showCart();return false};
   window.hideCart=function(){document.getElementById('cart-modal').classList.add('hidden')};
   window.removeFromCart=function(i){var cart=read();cart.splice(i,1);save(cart);showCart()};
   document.addEventListener('keydown',function(e){if(e.key==='Escape')hideCart()});
