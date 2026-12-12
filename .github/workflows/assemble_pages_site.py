@@ -6,6 +6,7 @@ The artifact is an allow-list, not a copy of the repository:
   * every *.html file at the repository root, including 404.html
   * image and icon files (and image-only folders) those pages reference
   * stylesheets those pages reference, including assets/site.css
+  * font files those pages or stylesheets reference (.woff2)
   * scripts those pages reference, including assets/intro.js
   * logo.png, so the existing public URL keeps resolving
   * CNAME, .nojekyll, robots.txt, sitemap.xml
@@ -40,6 +41,12 @@ REQUIRED_ASSETS = ("assets/site.css",)
 ALWAYS_PUBLIC = ("logo.png",)
 IMAGE_EXTS = {".png", ".jpg", ".jpeg", ".gif", ".webp", ".svg", ".ico", ".avif", ".bmp"}
 STYLE_EXTS = {".css"}
+FONT_EXTS = {".woff", ".woff2"}
+# url() in stylesheets and <style> blocks. Quotes are optional.
+CSS_URL_RE = re.compile(
+    r"""url\(\s*(?P<q>["']?)(?P<val>[^"')]+)(?P=q)\s*\)""",
+    re.IGNORECASE,
+)
 SCRIPT_EXTS = {".js"}
 SITE_HOSTS = {"www.dadsofgod.com", "dadsofgod.com"}
 DENY_DIRS = {"api", "test", "node_modules", ".github", ".git"}
@@ -232,8 +239,33 @@ def assemble(root: Path, site: Path) -> list[str]:
             suffix = Path(rel).suffix.lower()
             if kind == "image" or suffix in IMAGE_EXTS:
                 copy_image(root, site, rel, f"{path.name} references {raw}")
-            elif suffix in STYLE_EXTS or suffix in SCRIPT_EXTS:
+            elif suffix in STYLE_EXTS or suffix in SCRIPT_EXTS or suffix in FONT_EXTS:
                 copy_file(root, site, rel, f"{path.name} references {raw}")
+
+    # Fonts and images named in CSS url(), including inline <style>.
+    # Repeat so a stylesheet discovered from another stylesheet is scanned too.
+    scanned: set[str] = set()
+    while True:
+        pending = [
+            rel
+            for rel in sorted(COPIED)
+            if rel not in scanned and Path(rel).suffix.lower() in STYLE_EXTS | {".html"}
+        ]
+        if not pending:
+            break
+        for rel in pending:
+            scanned.add(rel)
+            text = (site / rel).read_text(encoding="utf-8", errors="replace")
+            for match in CSS_URL_RE.finditer(text):
+                asset = normalize_local(match.group("val"))
+                if not asset:
+                    continue
+                asset_suffix = Path(asset).suffix.lower()
+                why = f"{rel} url({match.group('val').strip()})"
+                if asset_suffix in IMAGE_EXTS:
+                    copy_image(root, site, asset, why)
+                elif asset_suffix in FONT_EXTS or asset_suffix in STYLE_EXTS:
+                    copy_file(root, site, asset, why)
 
     for name in ALWAYS_PUBLIC:
         copy_file(root, site, name, "public URL kept on purpose")
