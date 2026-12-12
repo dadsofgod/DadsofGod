@@ -19,17 +19,17 @@
 <meta name="twitter:title" content="Dads of God — We Were Made To Protect">
 <meta name="twitter:description" content="Dads of God rallies men as protectors of the innocent. 25% of profits after print, shipping, and fees is reserved for vetted organizations fighting child trafficking.">
 <meta name="twitter:image" content="https://www.dadsofgod.com/og-image.png">
+<link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin fetchpriority="high">
+<link rel="preload" as="image" href="assets/logo-hero.webp" type="image/webp" fetchpriority="high">
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" type="image/png" href="assets/logo-nav.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&display=swap">
 <link rel="stylesheet" href="assets/site.css">
 <link rel="stylesheet" href="assets/intro.css">
 <script src="assets/intro.js"></script>
-<script src="https://www.paypal.com/sdk/js?client-id=Af4xNnTyx97bit9CV_8JPNMIYiV1dQzQv8qDDehdV62GyuSnHG2KAGpf884aK5WF7p646XIuuX8JzKvX&currency=USD"></script>
 <style>
+/* Inter latin variable, weights 400–900 (all used). Same file and unicode-range Google Fonts serves Chrome. Copyright 2016 The Inter Project Authors. SIL Open Font License 1.1. */
+@font-face{font-family:Inter;font-style:normal;font-weight:400 900;font-display:swap;src:url(assets/fonts/inter-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 body{font-family:Inter,system-ui,sans-serif}
 .gold{color:#FDD10C}.gold-bg{background-color:#FDD10C}
 .product-card{transition:all .4s}
@@ -88,7 +88,7 @@ body{font-family:Inter,system-ui,sans-serif}
 <header class="max-w-7xl mx-auto px-6 pt-12 pb-20 text-center">
 <picture>
 <source srcset="assets/logo-hero.webp" type="image/webp">
-<img src="assets/logo-hero.png" alt="Dads of God" class="h-36 sm:h-40 md:h-44 w-auto logo-glow mx-auto mb-8" width="242" height="176">
+<img src="assets/logo-hero.png" alt="Dads of God" class="h-36 sm:h-40 md:h-44 w-auto logo-glow mx-auto mb-8" width="242" height="176" fetchpriority="high">
 </picture>
 <h1 class="text-[clamp(2.75rem,13.5vw,5.5rem)] font-black leading-[1.08] tracking-tight mb-6">WE WERE<br>MADE TO<br><span class="gold">PROTECT.</span></h1>
 <p class="text-2xl text-zinc-400 max-w-md mx-auto mb-10">Premium gear for men who stand in the gap.</p>
@@ -118,32 +118,64 @@ body{font-family:Inter,system-ui,sans-serif}
 <div class="grid md:grid-cols-4 gap-8">
 <article class="product-card bg-zinc-900 border border-zinc-800 rounded-3xl overflow-hidden" data-sku="DOG-TEE">
 <button type="button" class="product-media h-80 w-full bg-zinc-800 flex items-center justify-center overflow-hidden relative" onclick="this.classList.toggle('show-back')">
-<img src="classic-tee-1.jpg" alt="Classic Tee front" class="img-front h-full w-auto object-contain transition-opacity">
-<img src="classic-tee-2.jpg" alt="Classic Tee back" class="img-back absolute h-full w-auto object-contain transition-opacity">
+<picture class="h-full flex items-center justify-center">
+<source srcset="classic-tee-1.avif" type="image/avif">
+<source srcset="classic-tee-1.webp" type="image/webp">
+<img src="classic-tee-1.jpg" alt="Classic Tee front" width="567" height="653" loading="lazy" decoding="async" class="img-front h-full w-auto object-contain transition-opacity">
+</picture>
+<picture class="absolute inset-0 flex items-center justify-center">
+<source srcset="classic-tee-2.avif" type="image/avif">
+<source srcset="classic-tee-2.webp" type="image/webp">
+<img src="classic-tee-2.jpg" alt="Classic Tee back" width="960" height="960" loading="lazy" decoding="async" class="img-back h-full w-auto object-contain transition-opacity">
+</picture>
 </button>
 <div class="p-8"><div class="flex justify-between"><div><h3 class="font-bold text-2xl">Classic Tee</h3><p class="text-sm text-zinc-400">Heavyweight cotton</p></div><div class="font-black text-3xl">$35</div></div>
 <div class="mt-6 flex gap-2 flex-wrap"><button type="button" onclick="selectSize(this)" class="size-btn px-4 py-1 text-sm border border-zinc-700 rounded-2xl">S</button><button type="button" onclick="selectSize(this)" class="size-btn px-4 py-1 text-sm border border-zinc-700 rounded-2xl">M</button><button type="button" onclick="selectSize(this)" class="size-btn px-4 py-1 text-sm border border-zinc-700 rounded-2xl">L</button><button type="button" onclick="selectSize(this)" class="size-btn px-4 py-1 text-sm border border-zinc-700 rounded-2xl">XL</button><button type="button" onclick="selectSize(this)" class="size-btn px-4 py-1 text-sm border border-zinc-700 rounded-2xl">2XL</button></div>
 <button type="button" onclick="addToCart(this,'DOG-TEE','Classic Tee',35)" class="mt-6 w-full py-4 gold-bg text-black font-black text-lg rounded-2xl">ADD TO CART</button></div></article>
 <article class="product-card bg-zinc-900 border border-zinc-800 rounded-3xl overflow-hidden" data-sku="DOG-LS">
 <button type="button" class="product-media h-80 w-full bg-zinc-800 flex items-center justify-center overflow-hidden relative" onclick="this.classList.toggle('show-back')">
-<img src="long-sleeve-1.jpg" alt="Long Sleeve front" class="img-front h-full w-auto object-contain transition-opacity">
-<img src="long-sleeve-2.jpg" alt="Long Sleeve back" class="img-back absolute h-full w-auto object-contain transition-opacity">
+<picture class="h-full flex items-center justify-center">
+<source srcset="long-sleeve-1.avif" type="image/avif">
+<source srcset="long-sleeve-1.webp" type="image/webp">
+<img src="long-sleeve-1.jpg" alt="Long Sleeve front" width="653" height="590" loading="lazy" decoding="async" class="img-front h-full w-auto object-contain transition-opacity">
+</picture>
+<picture class="absolute inset-0 flex items-center justify-center">
+<source srcset="long-sleeve-2.avif" type="image/avif">
+<source srcset="long-sleeve-2.webp" type="image/webp">
+<img src="long-sleeve-2.jpg" alt="Long Sleeve back" width="640" height="619" loading="lazy" decoding="async" class="img-back h-full w-auto object-contain transition-opacity">
+</picture>
 </button>
 <div class="p-8"><div class="flex justify-between"><div><h3 class="font-bold text-2xl">Long Sleeve</h3><p class="text-sm text-zinc-400">Ultra cotton</p></div><div class="font-black text-3xl">$45</div></div>
 <div class="mt-6 flex gap-2 flex-wrap"><button type="button" onclick="selectSize(this)" class="size-btn px-4 py-1 text-sm border border-zinc-700 rounded-2xl">S</button><button type="button" onclick="selectSize(this)" class="size-btn px-4 py-1 text-sm border border-zinc-700 rounded-2xl">M</button><button type="button" onclick="selectSize(this)" class="size-btn px-4 py-1 text-sm border border-zinc-700 rounded-2xl">L</button><button type="button" onclick="selectSize(this)" class="size-btn px-4 py-1 text-sm border border-zinc-700 rounded-2xl">XL</button><button type="button" onclick="selectSize(this)" class="size-btn px-4 py-1 text-sm border border-zinc-700 rounded-2xl">2XL</button></div>
 <button type="button" onclick="addToCart(this,'DOG-LS','Long Sleeve',45)" class="mt-6 w-full py-4 gold-bg text-black font-black text-lg rounded-2xl">ADD TO CART</button></div></article>
 <article class="product-card bg-zinc-900 border border-zinc-800 rounded-3xl overflow-hidden" data-sku="DOG-HOOD">
 <button type="button" class="product-media h-80 w-full bg-zinc-800 flex items-center justify-center overflow-hidden relative" onclick="this.classList.toggle('show-back')">
-<img src="hoodie-1.jpg" alt="Signature Hoodie front" class="img-front h-full w-auto object-contain transition-opacity">
-<img src="hoodie-2.jpg" alt="Signature Hoodie back" class="img-back absolute h-full w-auto object-contain transition-opacity">
+<picture class="h-full flex items-center justify-center">
+<source srcset="hoodie-1.avif" type="image/avif">
+<source srcset="hoodie-1.webp" type="image/webp">
+<img src="hoodie-1.jpg" alt="Signature Hoodie front" width="614" height="622" loading="lazy" decoding="async" class="img-front h-full w-auto object-contain transition-opacity">
+</picture>
+<picture class="absolute inset-0 flex items-center justify-center">
+<source srcset="hoodie-2.avif" type="image/avif">
+<source srcset="hoodie-2.webp" type="image/webp">
+<img src="hoodie-2.jpg" alt="Signature Hoodie back" width="617" height="620" loading="lazy" decoding="async" class="img-back h-full w-auto object-contain transition-opacity">
+</picture>
 </button>
 <div class="p-8"><div class="flex justify-between"><div><h3 class="font-bold text-2xl">Signature Hoodie</h3><p class="text-sm text-zinc-400">Midweight fleece</p></div><div class="font-black text-3xl">$65</div></div>
 <div class="mt-6 flex gap-2 flex-wrap"><button type="button" onclick="selectSize(this)" class="size-btn px-4 py-1 text-sm border border-zinc-700 rounded-2xl">S</button><button type="button" onclick="selectSize(this)" class="size-btn px-4 py-1 text-sm border border-zinc-700 rounded-2xl">M</button><button type="button" onclick="selectSize(this)" class="size-btn px-4 py-1 text-sm border border-zinc-700 rounded-2xl">L</button><button type="button" onclick="selectSize(this)" class="size-btn px-4 py-1 text-sm border border-zinc-700 rounded-2xl">XL</button><button type="button" onclick="selectSize(this)" class="size-btn px-4 py-1 text-sm border border-zinc-700 rounded-2xl">2XL</button></div>
 <button type="button" onclick="addToCart(this,'DOG-HOOD','Signature Hoodie',65)" class="mt-6 w-full py-4 gold-bg text-black font-black text-lg rounded-2xl">ADD TO CART</button></div></article>
 <article class="product-card bg-zinc-900 border border-zinc-800 rounded-3xl overflow-hidden" data-sku="DOG-CAP">
 <button type="button" class="product-media h-80 w-full bg-zinc-800 flex items-center justify-center overflow-hidden relative" onclick="this.classList.toggle('show-back')">
-<img src="ballcap-1.jpg" alt="Signature Ballcap front" class="img-front h-full w-auto object-contain transition-opacity">
-<img src="ballcap-2.jpg" alt="Signature Ballcap side" class="img-back absolute h-full w-auto object-contain transition-opacity">
+<picture class="h-full flex items-center justify-center">
+<source srcset="ballcap-1.avif" type="image/avif">
+<source srcset="ballcap-1.webp" type="image/webp">
+<img src="ballcap-1.jpg" alt="Signature Ballcap front" width="960" height="960" loading="lazy" decoding="async" class="img-front h-full w-auto object-contain transition-opacity">
+</picture>
+<picture class="absolute inset-0 flex items-center justify-center">
+<source srcset="ballcap-2.avif" type="image/avif">
+<source srcset="ballcap-2.webp" type="image/webp">
+<img src="ballcap-2.jpg" alt="Signature Ballcap side" width="645" height="603" loading="lazy" decoding="async" class="img-back h-full w-auto object-contain transition-opacity">
+</picture>
 </button>
 <div class="p-8"><div class="flex justify-between"><div><h3 class="font-bold text-2xl">Signature Ballcap</h3><p class="text-sm text-zinc-400">Embroidered DoG logo</p></div><div class="font-black text-3xl">$35</div></div>
 <div class="mt-6 flex gap-2 flex-wrap"><button type="button" onclick="selectSize(this)" class="size-btn px-4 py-1 text-sm border border-zinc-700 rounded-2xl">One size</button></div>
@@ -207,6 +239,36 @@ const DONATION_THANKS=FULFILL.replace(/\/fulfill$/,'/donation-thanks');
 let cart=[];try{cart=JSON.parse(localStorage.getItem('dogCart')||'[]')}catch(e){cart=[]}
 let capNotice=false;
 let currentDonationAmount=25;
+const PAYPAL_SDK='https://www.paypal.com/sdk/js?client-id=Af4xNnTyx97bit9CV_8JPNMIYiV1dQzQv8qDDehdV62GyuSnHG2KAGpf884aK5WF7p646XIuuX8JzKvX&currency=USD';
+let paypalReady=null;
+function whenPaypal(fn){
+  if(typeof paypal!=='undefined'){fn();return}
+  if(!paypalReady){
+    paypalReady=new Promise(function(resolve,reject){
+      function preconnect(href,cors){const l=document.createElement('link');l.rel='preconnect';l.href=href;if(cors)l.crossOrigin='anonymous';document.head.appendChild(l)}
+      preconnect('https://www.paypal.com',false);
+      preconnect('https://www.paypalobjects.com',true);
+      const s=document.createElement('script');
+      s.src=PAYPAL_SDK;s.async=true;
+      s.onload=function(){resolve()};
+      s.onerror=function(){reject(new Error('PayPal'))};
+      document.head.appendChild(s);
+    });
+  }
+  paypalReady.then(fn).catch(function(){});
+}
+function armDonationPaypal(){
+  const section=document.getElementById('donate');
+  if(!section)return;
+  function start(){whenPaypal(renderDonationButtons)}
+  if(!('IntersectionObserver' in window)){start();return}
+  const io=new IntersectionObserver(function(entries){
+    if(!entries.some(function(e){return e.isIntersecting}))return;
+    io.disconnect();
+    start();
+  },{rootMargin:'640px 0px'});
+  io.observe(section);
+}
 function saveCart(){localStorage.setItem('dogCart',JSON.stringify(cart));updateCartCount()}
 function updateCartCount(){const el=document.getElementById('cart-count');if(el)el.textContent=cart.length}
 function toast(msg){const el=document.createElement('div');el.className='fixed bottom-8 left-1/2 -translate-x-1/2 bg-zinc-900 border border-[#FDD10C] px-8 py-3 rounded-2xl z-[200]';el.textContent=msg;document.body.appendChild(el);setTimeout(()=>el.remove(),2200)}
@@ -234,15 +296,15 @@ function goHome(){location.href='/'}
 function showOrderConfirmed(orderId,email){cart=[];saveCart();hideCart();var old=document.getElementById('order-confirmed');if(old)old.remove();var el=document.createElement('div');el.id='order-confirmed';el.className='fixed inset-0 bg-black/80 z-[200] flex items-center justify-center p-6';el.innerHTML='<div class="bg-zinc-950 border border-[#FDD10C] rounded-3xl p-8 max-w-lg text-center"><div class="font-black text-2xl mb-3">Thank you! Your order is confirmed.</div><p class="text-zinc-300">Order #'+esc(orderId)+'. A confirmation email is on its way to '+esc(email)+'.</p><button type="button" id="back-home" class="mt-6 px-6 py-3 gold-bg text-black font-black rounded-2xl">Back to home</button></div>';document.body.appendChild(el);var timer=setTimeout(goHome,5000);document.getElementById('back-home').onclick=function(){clearTimeout(timer);goHome()}}
 // POST to the fulfill endpoint; retry once on network/5xx errors (the server is idempotent per PayPal order).
 function sendToFulfill(payload,attempt){attempt=attempt||1;return fetch(FULFILL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)}).then(function(r){return r.json().catch(function(){return{}}).then(function(j){if(!(r.ok&&j.ok)){const e=new Error((j&&j.error)||('HTTP '+r.status));e.retry=r.status>=500;throw e}return j})}).catch(function(e){if(attempt<2&&e.retry!==false){return new Promise(function(res){setTimeout(res,2000)}).then(function(){return sendToFulfill(payload,attempt+1)})}throw e})}
-function renderCartPaypal(){const box=document.getElementById('cart-paypal-container');box.innerHTML='';if(!cart.length||cart.length>MAX_LINES||typeof paypal==='undefined')return;paypal.Buttons({style:{shape:'rect',color:'gold',layout:'vertical',label:'paypal'},onClick:function(d,a){if(cart.length>MAX_LINES)return a.reject();return shipValid()?a.resolve():a.reject()},
+function renderCartPaypal(){const box=document.getElementById('cart-paypal-container');box.innerHTML='';if(!cart.length||cart.length>MAX_LINES)return;if(typeof paypal==='undefined'){whenPaypal(renderCartPaypal);return}paypal.Buttons({style:{shape:'rect',color:'gold',layout:'vertical',label:'paypal'},onClick:function(d,a){if(cart.length>MAX_LINES)return a.reject();return shipValid()?a.resolve():a.reject()},
 createOrder:function(d,a){if(cart.length>MAX_LINES||!shipValid())return a.reject();const s=getShip();const usd=v=>({currency_code:'USD',value:Number(v).toFixed(2)});const addr={address_line_1:s.address,admin_area_2:s.city,admin_area_1:s.state,postal_code:s.zip,country_code:'US'};if(s.address2)addr.address_line_2=s.address2;
 return a.order.create({application_context:{shipping_preference:'SET_PROVIDED_ADDRESS'},purchase_units:[{amount:{currency_code:'USD',value:cartTotal().toFixed(2),breakdown:{item_total:usd(merchTotal()),shipping:usd(SHIP)}},items:cart.map(i=>({name:(i.name+' ('+i.size+')').slice(0,127),sku:i.sku+':'+i.size,unit_amount:usd(i.price),quantity:'1',category:'PHYSICAL_GOODS'})),shipping:{name:{full_name:s.name},address:addr},description:('DoG +$5.99 ship: '+cart.map(i=>i.name+' '+i.size).join(', ')).slice(0,120)}]})},
 onApprove:function(d,a){return a.order.capture().then(function(cap){const orderId=(cap&&cap.id)||d.orderID;const payload={paypalOrderId:orderId,items:cart.map(i=>({sku:i.sku,quantity:1,size:i.size})),address:getShip()};return sendToFulfill(payload).then(function(){showOrderConfirmed(orderId,getShip().email)}).catch(function(e){console.error('DoG fulfill failed',orderId,e);showOrderResult('<div class="font-black text-xl mb-2">Payment received; we\'re confirming your order, we\'ll email you.</div><div class="text-sm text-zinc-400">Your PayPal reference is '+esc(orderId)+'. Keep it handy. Questions: <a class="underline" href="mailto:contact@dadsofgod.com">contact@dadsofgod.com</a>.</div>')})},function(e){console.error('PayPal capture failed',e);shipError('Your payment did not complete. Please try again. If you see a charge, email contact@dadsofgod.com.')})},
 onError:function(e){console.error('PayPal error',e);shipError('PayPal had a problem. You were not charged. Please try again.')}}).render('#cart-paypal-container')}
 function donationAmount(){const c=parseFloat(document.getElementById('custom-amount').value);return(!isNaN(c)&&c>0)?c:currentDonationAmount}
 function setDonationAmount(n){currentDonationAmount=n;document.getElementById('custom-amount').value='';document.querySelectorAll('.donate-btn').forEach(b=>b.classList.toggle('selected',b.textContent.replace('$','')===String(n)))}
-function renderDonationButtons(){const el=document.getElementById('donate-paypal-container');if(!el||typeof paypal==='undefined')return;el.innerHTML='';paypal.Buttons({style:{shape:'rect',color:'gold',layout:'vertical',label:'donate'},createOrder:function(d,a){const amount=donationAmount();if(!amount||amount<1)return a.reject();var money=function(v){return{currency_code:'USD',value:Number(v).toFixed(2)}};return a.order.create({purchase_units:[{reference_id:'donation-pool',custom_id:'donation-pool',description:'Donation – DoG donation pool',amount:{currency_code:'USD',value:amount.toFixed(2),breakdown:{item_total:money(amount)}},items:[{name:'Donation – DoG donation pool',description:'100% after PayPal\'s fee will go to vetted anti-trafficking nonprofits, named before we claim impact. Not tax-deductible.',unit_amount:money(amount),quantity:'1',category:'DONATION'}]}]})},onApprove:function(d,a){return a.order.capture().then(function(cap){toast('Thank you.');try{fetch(DONATION_THANKS,{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify({paypalOrderId:(cap&&cap.id)||d.orderID}),keepalive:true}).catch(function(){})}catch(_){}},function(e){console.error('Donation capture failed',e);const el=document.getElementById('donate-error');el.textContent='Your donation did not complete. Please try again.';el.classList.remove('hidden')})}}).render('#donate-paypal-container')}
-window.onload=function(){updateCartCount();renderDonationButtons();if(location.hash==='#cart')showCart()}
+function renderDonationButtons(){const el=document.getElementById('donate-paypal-container');if(!el)return;if(typeof paypal==='undefined'){whenPaypal(renderDonationButtons);return}if(el.dataset.ready==='1')return;el.dataset.ready='1';el.innerHTML='';paypal.Buttons({style:{shape:'rect',color:'gold',layout:'vertical',label:'donate'},createOrder:function(d,a){const amount=donationAmount();if(!amount||amount<1)return a.reject();var money=function(v){return{currency_code:'USD',value:Number(v).toFixed(2)}};return a.order.create({purchase_units:[{reference_id:'donation-pool',custom_id:'donation-pool',description:'Donation – DoG donation pool',amount:{currency_code:'USD',value:amount.toFixed(2),breakdown:{item_total:money(amount)}},items:[{name:'Donation – DoG donation pool',description:'100% after PayPal\'s fee will go to vetted anti-trafficking nonprofits, named before we claim impact. Not tax-deductible.',unit_amount:money(amount),quantity:'1',category:'DONATION'}]}]})},onApprove:function(d,a){return a.order.capture().then(function(cap){toast('Thank you.');try{fetch(DONATION_THANKS,{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify({paypalOrderId:(cap&&cap.id)||d.orderID}),keepalive:true}).catch(function(){})}catch(_){}},function(e){console.error('Donation capture failed',e);const el=document.getElementById('donate-error');el.textContent='Your donation did not complete. Please try again.';el.classList.remove('hidden')})}}).render('#donate-paypal-container')}
+window.onload=function(){updateCartCount();armDonationPaypal();if(location.hash==='#cart')showCart()}
 window.addEventListener('hashchange',function(){if(location.hash==='#cart')showCart()})
 </script>
 <script>

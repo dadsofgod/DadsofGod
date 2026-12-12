@@ -40,7 +40,7 @@ jobs:
           enablement: false
 
       # Root HTML is the page allow-list, including 404.html. Referenced
-      # images, stylesheets (assets/site.css), and page scripts
+      # images, fonts, stylesheets (assets/site.css), and page scripts
       # (assets/intro.js) are copied too. logo.png stays so its public URL
       # keeps resolving. JavaScript under api/ is never copied.
       - name: Copy site files into the Pages artifact
