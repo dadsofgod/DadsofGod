@@ -1,12 +1,12 @@
 /* Homepage first-visit intro. Hidden unless html.dog-intro-on is set.
    The clock starts when #dog-intro receives .is-playing.
-   0.00–1.15s  the logo flies in from a point and stops, large and centered
-   1.15–1.29s  hold
-   1.29–2.96s  coin spin on the vertical axis, accelerating
-   1.72–2.94s  warm halo grows with the spin
-   2.72–3.50s  radial light burst
-   3.02–3.50s  the overlay fades and the page is revealed
-   Total 3.50s. Only transform and opacity are animated. */
+   0.00–1.32s  the logo shoots in from the top-right on a curve and stops, large and centered
+   1.32–1.46s  hold
+   1.46–3.13s  coin spin on the vertical axis, accelerating
+   1.89–3.11s  warm halo grows with the spin
+   2.89–3.67s  radial light burst
+   3.19–3.67s  the overlay fades and the page is revealed
+   Total 3.67s. Only transform and opacity are animated. */
 
 .dog-intro {
   display: none;
@@ -61,44 +61,86 @@ html.dog-intro-lock body {
 }
 
 .dog-intro-shift {
+  position: relative;
   transform: translate3d(-1.61%, -4.15%, 0);
   transform-style: preserve-3d;
 }
 
+.dog-intro-fly,
+.dog-intro-trail {
+  transform-origin: 51.6% 54.15%;
+  transform: translate3d(50vw, -46vh, 0) scale(0.08);
+}
+
 .dog-intro-fly {
   position: relative;
-  transform-origin: 51.6% 54.15%;
   transform-style: preserve-3d;
-  transform: translate3d(0, 0, -16000px) scale(0.25);
   opacity: 0;
   will-change: transform, opacity;
 }
 
-.dog-intro.is-playing .dog-intro-fly {
-  animation: dog-fly 1.15s linear forwards;
+.dog-intro-trail {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  pointer-events: none;
+  opacity: 0;
+  will-change: transform, opacity;
 }
 
-@keyframes dog-fly {
-  0% {
-    opacity: 0;
-    transform: translate3d(0, 0, -16000px) scale(0.25);
-  }
-  8% {
-    opacity: 1;
-    transform: translate3d(0, 0, -14000px) scale(0.3);
-  }
-  32% {
-    opacity: 1;
-    transform: translate3d(0, 0, -2800px) scale(0.7);
-  }
-  62% {
-    opacity: 1;
-    transform: translate3d(0, 0, -400px) scale(0.94);
-  }
-  100% {
-    opacity: 1;
-    transform: translate3d(0, 0, 0) scale(1);
-  }
+.dog-intro-trail-a {
+  background: radial-gradient(ellipse at 51.6% 54.15%,
+    rgba(255, 248, 214, 0.7) 0%,
+    rgba(253, 209, 12, 0.28) 16%,
+    rgba(253, 209, 12, 0) 46%);
+}
+
+.dog-intro-trail-b {
+  background: radial-gradient(ellipse at 51.6% 54.15%,
+    rgba(253, 209, 12, 0.32) 0%,
+    rgba(253, 209, 12, 0.1) 34%,
+    rgba(253, 209, 12, 0) 68%);
+}
+
+.dog-intro.is-playing .dog-intro-fly {
+  animation:
+    dog-fly-move 1.32s linear forwards,
+    dog-fly-fade 1.32s linear forwards;
+}
+
+.dog-intro.is-playing .dog-intro-trail-a {
+  animation:
+    dog-fly-move 1.32s linear 0.055s forwards,
+    dog-trail-fade 1.32s linear 0.055s forwards;
+}
+
+.dog-intro.is-playing .dog-intro-trail-b {
+  animation:
+    dog-fly-move 1.32s linear 0.12s forwards,
+    dog-trail-fade 1.32s linear 0.12s forwards;
+}
+
+@keyframes dog-fly-move {
+  0% { transform: translate3d(50vw, -46vh, 0) scale(0.08); }
+  12% { transform: translate3d(45.07vw, -45.43vh, 0) scale(0.11); }
+  30% { transform: translate3d(28.92vw, -40.06vh, 0) scale(0.26); }
+  50% { transform: translate3d(14.99vw, -29.47vh, 0) scale(0.48); }
+  70% { transform: translate3d(5.89vw, -16.81vh, 0) scale(0.72); }
+  86% { transform: translate3d(1.62vw, -6.58vh, 0) scale(0.9); }
+  100% { transform: translate3d(0, 0, 0) scale(1); }
+}
+
+@keyframes dog-fly-fade {
+  0% { opacity: 0; }
+  8% { opacity: 1; }
+  100% { opacity: 1; }
+}
+
+@keyframes dog-trail-fade {
+  0% { opacity: 0; }
+  24% { opacity: 0.8; }
+  62% { opacity: 0.45; }
+  100% { opacity: 0; }
 }
 
 .dog-intro-spin {
@@ -109,7 +151,7 @@ html.dog-intro-lock body {
 }
 
 .dog-intro.is-playing .dog-intro-spin {
-  animation: dog-spin 1.67s linear 1.29s forwards;
+  animation: dog-spin 1.67s linear 1.46s forwards;
 }
 
 @keyframes dog-spin {
@@ -164,7 +206,7 @@ html.dog-intro-lock body {
 }
 
 .dog-intro.is-playing .dog-intro-halo {
-  animation: dog-halo 1.22s ease-in 1.72s forwards;
+  animation: dog-halo 1.22s ease-in 1.89s forwards;
 }
 
 @keyframes dog-halo {
@@ -198,7 +240,7 @@ html.dog-intro-lock body {
 }
 
 .dog-intro.is-playing .dog-intro-burst {
-  animation: dog-burst 0.78s ease-out 2.72s forwards;
+  animation: dog-burst 0.78s ease-out 2.89s forwards;
 }
 
 @keyframes dog-burst {
@@ -217,7 +259,7 @@ html.dog-intro-lock body {
 }
 
 .dog-intro.is-playing {
-  animation: dog-intro-exit 0.48s ease-in 3.02s forwards;
+  animation: dog-intro-exit 0.48s ease-in 3.19s forwards;
 }
 
 @keyframes dog-intro-exit {
