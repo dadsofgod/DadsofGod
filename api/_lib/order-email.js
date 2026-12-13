@@ -79,6 +79,9 @@ export const TEMPLATE = `<!DOCTYPE html>
         <td colspan="2" style="padding:12px 0 0;border-top:1px solid #27272a;font-weight:900;font-size:18px;color:#ffffff;">Total paid</td>
         <td align="right" style="padding:12px 0 0;border-top:1px solid #27272a;font-weight:900;font-size:18px;color:#FDD10C;">{{total}}</td>
       </tr>
+      <tr>
+        <td colspan="3" style="padding:8px 0 0;font-size:13px;line-height:1.5;color:#a1a1aa;">All prices include any applicable sales tax.</td>
+      </tr>
     </table>
     {{donation_note}}
 
@@ -172,6 +175,7 @@ export function renderOrderEmail(data) {
     `Shipping (flat, US): ${money(data.shippingCents)}`,
     ...(don > 0 ? [`Donation to the partner pool: ${money(don)}`, DONATION_WORDING] : []),
     `Total paid: ${money(data.totalCents)}`,
+    'All prices include any applicable sales tax.',
     '',
     'SHIPPING TO',
     addressHtml.split('<br>').map((s) => s.replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&#39;/g, "'")).join('\n'),
